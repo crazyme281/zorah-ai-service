@@ -1,0 +1,2583 @@
+/* =========================================================================
+   Zorah AI — application styles
+   Order: logo · splash · shell · rail · drawer · chat · composer · auth
+   ========================================================================= */
+
+/* ---------------------------------------------------------------- Logo -- */
+
+.zorah-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.zorah-logo__glyph {
+  display: block;
+  filter: drop-shadow(0 6px 22px rgba(214, 156, 46, 0.22));
+}
+
+.zorah-logo__word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.zorah-logo__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  background: var(--zr-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Indent compensates for the trailing letter-space so the wordmark
+     optically centres under the glyph. */
+  text-indent: 0.16em;
+}
+
+.zorah-logo__rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.44em;
+  text-indent: 0.44em;
+  color: var(--zr-gold);
+}
+
+.zorah-logo__rule i {
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--zr-gold), transparent);
+}
+
+/* -------------------------------------------------------------- Splash -- */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--zr-black);
+  transition: opacity 420ms ease;
+}
+
+.splash--exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 0 24px;
+}
+
+/* Soft gold bloom behind the mark. */
+.splash__glow {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: min(560px, 120vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(214, 156, 46, 0.16) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+/* The arc sweeping up from the bottom-left corner. */
+.splash__sweep {
+  position: absolute;
+  left: -46%;
+  bottom: -62%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 190deg,
+    transparent 0deg,
+    rgba(214, 156, 46, 0.5) 34deg,
+    rgba(247, 220, 146, 0.72) 48deg,
+    rgba(138, 90, 16, 0.3) 66deg,
+    transparent 92deg
+  );
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.splash__tagline {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--zr-text);
+}
+
+.splash__tagline span {
+  display: block;
+  background: var(--zr-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------- Shell -- */
+
+.app-shell {
+  display: flex;
+  height: 100%;
+  background: var(--zr-black);
+}
+
+.app-shell__main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- Rail -- */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--zr-rail-w);
+  width: var(--zr-rail-w);
+  padding: 14px 0 20px;
+  gap: 6px;
+  background: var(--zr-rail);
+  border-right: 1px solid var(--zr-line);
+  padding-top: calc(14px + var(--ion-safe-area-top, 0px));
+}
+
+.rail__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 8px;
+  padding: 14px 4px;
+  border: 0;
+  border-radius: var(--zr-radius);
+  background: transparent;
+  color: var(--zr-text-dim);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.rail__item ion-icon {
+  font-size: 23px;
+}
+
+.rail__item:hover {
+  color: var(--zr-text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.rail__item--active {
+  color: var(--zr-gold-bright);
+  background: var(--zr-gold-wash);
+}
+
+/* Gold tab marker on the active rail item. */
+.rail__item--active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--zr-gold-gradient);
+}
+
+/* -------------------------------------------------------------- Drawer -- */
+
+.app-menu {
+  --background: var(--zr-panel);
+  --width: 288px;
+  --border: none;
+}
+
+.app-menu ion-content {
+  --background: var(--zr-panel);
+}
+
+.menu-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  padding-top: calc(18px + var(--ion-safe-area-top, 0px));
+  border-bottom: 1px solid var(--zr-line);
+}
+
+.menu-head__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--zr-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 14px 10px;
+}
+
+/* Primary action: solid gold. Secondary: gold hairline. */
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--zr-radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 160ms ease,
+    background 160ms ease;
+}
+
+.menu-btn ion-icon {
+  font-size: 18px;
+}
+
+.menu-btn--gold {
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+}
+
+.menu-btn--gold:hover {
+  filter: brightness(1.08);
+}
+
+.menu-btn--ghost {
+  background: transparent;
+  border-color: var(--zr-line-gold);
+  color: var(--zr-gold-bright);
+}
+
+.menu-btn--ghost:hover {
+  background: var(--zr-gold-wash);
+}
+
+.menu-section {
+  display: block;
+  padding: 16px 18px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--zr-text-faint);
+}
+
+.app-menu ion-item {
+  --background: transparent;
+  --background-hover: rgba(214, 156, 46, 0.07);
+  --color: var(--zr-text-dim);
+  --min-height: 42px;
+  --padding-start: 18px;
+  --inner-padding-end: 12px;
+  font-size: 0.875rem;
+}
+
+.app-menu ion-item.chat-item--active {
+  --background: var(--zr-gold-wash);
+  --color: var(--zr-gold-bright);
+}
+
+.project-add-icon,
+.signout-icon {
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--zr-text-faint);
+  transition: color 140ms ease;
+}
+
+.project-add-icon:hover,
+.signout-icon:hover {
+  color: var(--zr-gold-bright);
+}
+
+.chat-list-empty {
+  --min-height: 32px;
+  font-size: 0.78rem;
+  color: var(--zr-text-faint);
+}
+
+.menu-footer {
+  border-top: 1px solid var(--zr-line);
+  background: var(--zr-rail);
+}
+
+.menu-footer-item {
+  --background: transparent;
+  --min-height: 58px;
+  font-size: 0.8rem;
+}
+
+/* ---------------------------------------------------------------- Chat -- */
+
+.zr-toolbar {
+  --background: var(--zr-black);
+  --border-color: var(--zr-line);
+  --color: var(--zr-text);
+  --min-height: 60px;
+}
+
+.zr-toolbar ion-menu-button,
+.zr-toolbar ion-button {
+  --color: var(--zr-text);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.topbar-brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--zr-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 10px;
+  padding: 6px 14px;
+  border-radius: var(--zr-radius-pill);
+  border: 1px solid var(--zr-line-gold);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.78rem;
+  color: var(--zr-text-dim);
+}
+
+.status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ddc7f;
+  box-shadow: 0 0 8px rgba(61, 220, 127, 0.7);
+}
+
+.avatar-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--zr-line-gold);
+  background: transparent;
+  color: var(--zr-gold-bright);
+  cursor: pointer;
+}
+
+.avatar-btn ion-icon {
+  font-size: 19px;
+}
+
+.chat-content {
+  --background: transparent;
+  /* Sits above the fixed arc layer but below the composer. */
+  z-index: 1;
+}
+
+/* Plain block flow. A flex scroll container was collapsing the thread's
+   height, which is what stopped long threads scrolling at all. */
+.chat-content::part(scroll) {
+  padding: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* min-height gives the welcome screen something to centre against without
+   the thread itself ever being height-capped. */
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 100%;
+  padding: 24px 22px 12px;
+  box-sizing: border-box;
+}
+
+/* The two gold arcs bleeding in from opposite corners of the chat canvas.
+   Fixed behind the scroller so they don't scroll away with the messages. */
+.chat-canvas-arcs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.chat-canvas-arcs::before,
+.chat-canvas-arcs::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    rgba(214, 156, 46, 0.42) 30deg,
+    rgba(247, 220, 146, 0.6) 44deg,
+    rgba(138, 90, 16, 0.22) 62deg,
+    transparent 86deg
+  );
+}
+
+.chat-canvas-arcs::before {
+  top: -78%;
+  right: -34%;
+  width: 92%;
+  aspect-ratio: 1;
+  transform: rotate(158deg);
+}
+
+.chat-canvas-arcs::after {
+  bottom: -70%;
+  left: -40%;
+  width: 108%;
+  aspect-ratio: 1;
+}
+
+/* ------------------------------------------------------- Chat: welcome -- */
+
+.welcome {
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px 40px;
+}
+
+.welcome__greeting {
+  margin: 34px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.4vw, 2.05rem);
+  font-weight: 600;
+  color: var(--zr-text);
+}
+
+.welcome__greeting .spark {
+  color: var(--zr-gold-bright);
+}
+
+.welcome__sub {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--zr-text-dim);
+}
+
+.welcome__actions {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin-top: 30px;
+}
+
+.welcome__divider {
+  width: 1px;
+  margin: 8px 12px;
+  background: var(--zr-line-gold);
+}
+
+.pill-action {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 24px;
+  border-radius: var(--zr-radius-pill);
+  border: 1px solid var(--zr-line-gold);
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--zr-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.pill-action:hover {
+  border-color: rgba(214, 156, 46, 0.6);
+  background: var(--zr-gold-wash);
+}
+
+.pill-action ion-icon {
+  font-size: 21px;
+  color: var(--zr-gold-bright);
+}
+
+.pill-action b {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pill-action small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--zr-text-faint);
+}
+
+/* ------------------------------------------------------ Chat: messages -- */
+
+.message {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+
+.message--user {
+  justify-content: flex-end;
+}
+
+.message--assistant {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: min(68ch, 80%);
+  min-width: 0;
+  padding: 13px 17px;
+  font-size: 0.93rem;
+  line-height: 1.62;
+}
+
+/* pre-wrap keeps the model's paragraph breaks; overflow-wrap stops a long
+   URL or code token from forcing the whole thread to scroll sideways. */
+.message-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.message--user .message-bubble {
+  border-radius: var(--zr-radius-lg) var(--zr-radius-lg) 5px var(--zr-radius-lg);
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+  font-weight: 500;
+}
+
+.message--assistant .message-bubble {
+  border-radius: var(--zr-radius-lg) var(--zr-radius-lg) var(--zr-radius-lg) 5px;
+  background: var(--zr-raised);
+  border: 1px solid var(--zr-line);
+  color: var(--zr-text);
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--zr-text-dim);
+  font-size: 0.86rem;
+}
+
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zr-gold);
+  animation: zr-blink 1.3s infinite ease-in-out;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.typing span {
+  margin-left: 7px;
+}
+
+@keyframes zr-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+/* Blinking caret trailing the text as it streams in. */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--zr-gold-bright);
+  animation: zr-caret 1s steps(2) infinite;
+}
+
+@keyframes zr-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.message-bubble--failed {
+  border-color: rgba(200, 80, 60, 0.45) !important;
+}
+
+/* Images inside a sent message. */
+.message-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.message-shots img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.message-shots--picture { grid-template-columns: 1fr; }
+.message-shots--picture img { object-fit: contain; max-height: 420px; background: #0b0b0d; border: 1px solid var(--zr-line-gold); }
+.message-save {
+  background: transparent;
+  color: var(--zr-gold-bright);
+  border: 1px solid var(--zr-line-gold);
+  border-radius: 999px;
+  padding: 7px 14px;
+  min-height: 36px;
+  margin: 0 0 9px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.thread-error {
+  align-self: center;
+  max-width: 52ch;
+  padding: 11px 15px;
+  border-radius: var(--zr-radius-sm);
+  border: 1px solid rgba(200, 80, 60, 0.4);
+  background: rgba(200, 80, 60, 0.1);
+  color: #f0b8ae;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Jump-to-latest, shown only once the user has scrolled up. */
+.jump-bottom {
+  position: absolute;
+  right: 18px;
+  bottom: 96px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--zr-line-gold);
+  background: var(--zr-raised);
+  color: var(--zr-gold-bright);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.jump-bottom ion-icon {
+  font-size: 19px;
+}
+
+/* ------------------------------------------------------------ Composer -- */
+
+.composer-footer {
+  background: var(--zr-black);
+}
+
+.composer-footer ion-toolbar {
+  --background: var(--zr-black);
+  --border-width: 0;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --padding-top: 8px;
+  --padding-bottom: 12px;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 7px 7px 10px;
+  border-radius: var(--zr-radius-pill);
+  border: 1px solid var(--zr-line);
+  background: var(--zr-panel);
+}
+
+.composer__input {
+  --background: transparent;
+  --color: var(--zr-text);
+  --placeholder-color: var(--zr-text-faint);
+  --placeholder-opacity: 1;
+  --padding-start: 6px;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.93rem;
+}
+
+.composer__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--zr-text-dim);
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background 140ms ease;
+}
+
+.composer__icon:hover {
+  color: var(--zr-gold-bright);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.composer__icon ion-icon {
+  font-size: 20px;
+}
+
+.composer__icon--outline {
+  border: 1px solid var(--zr-line-gold);
+  color: var(--zr-gold-bright);
+}
+
+.composer__send {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+  cursor: pointer;
+  transition:
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+.composer__send ion-icon {
+  font-size: 19px;
+}
+
+.composer__send:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.composer__send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* -------------------------------------------------------- Empty states -- */
+
+.empty-state {
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  max-width: 34ch;
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.empty-state ion-icon {
+  font-size: 34px;
+  color: var(--zr-gold);
+  opacity: 0.75;
+}
+
+.empty-state h2 {
+  margin: 16px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  color: var(--zr-text);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--zr-text-dim);
+}
+
+/* ----------------------------------------------------- Simple sections -- */
+
+.panel-page {
+  --background: var(--zr-black);
+}
+
+.settings-group {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 22px 18px;
+}
+
+.settings-group h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--zr-text-faint);
+}
+
+.settings-card {
+  border: 1px solid var(--zr-line);
+  border-radius: var(--zr-radius);
+  background: var(--zr-panel);
+  overflow: hidden;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 17px;
+  font-size: 0.9rem;
+  color: var(--zr-text);
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--zr-line);
+}
+
+.settings-row span {
+  color: var(--zr-text-dim);
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-row button {
+  border: 1px solid var(--zr-line-gold);
+  border-radius: var(--zr-radius-sm);
+  background: transparent;
+  color: var(--zr-gold-bright);
+  padding: 8px 15px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.settings-row button:hover {
+  background: var(--zr-gold-wash);
+}
+
+/* ---------------------------------------------------------------- Auth -- */
+
+/* The one light surface in the app — matches the login mock. */
+.auth-content {
+  --background: var(--zr-paper);
+}
+
+.auth-content::part(scroll) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 26px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 372px;
+  margin: 0 auto;
+}
+
+.auth-card__mark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--zr-paper-ink);
+}
+
+.auth-card__lede {
+  margin: 0 0 26px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--zr-paper-dim);
+}
+
+.auth-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--zr-paper-line);
+  border-radius: var(--zr-radius);
+  background: var(--zr-paper-field);
+  transition: border-color 160ms ease;
+}
+
+.auth-field:focus-within {
+  border-color: var(--zr-gold);
+}
+
+.auth-field > ion-icon {
+  font-size: 19px;
+  color: var(--zr-paper-dim);
+  flex: 0 0 auto;
+}
+
+.auth-field ion-input {
+  --background: transparent;
+  --color: var(--zr-paper-ink);
+  --placeholder-color: var(--zr-paper-dim);
+  --placeholder-opacity: 1;
+  --padding-start: 0;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.93rem;
+}
+
+.auth-field__toggle {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  color: var(--zr-paper-dim);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.auth-field__toggle ion-icon {
+  font-size: 19px;
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0 22px;
+}
+
+.auth-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--zr-paper-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-check input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.auth-check__box {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  border: 1.5px solid var(--zr-paper-line);
+  background: #fff;
+  color: transparent;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.auth-check__box ion-icon {
+  font-size: 14px;
+}
+
+.auth-check input:checked + .auth-check__box {
+  background: var(--zr-gold-gradient);
+  border-color: transparent;
+  color: var(--zr-gold-ink);
+}
+
+.auth-check input:focus-visible + .auth-check__box {
+  outline: 2px solid var(--zr-gold);
+  outline-offset: 2px;
+}
+
+.auth-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--zr-gold-deep);
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--zr-radius);
+  background: var(--zr-gold-gradient);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(168, 110, 19, 0.24);
+  transition:
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+.auth-submit ion-icon {
+  font-size: 18px;
+}
+
+.auth-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  font-size: 0.82rem;
+  color: var(--zr-paper-dim);
+}
+
+.auth-or::before,
+.auth-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--zr-paper-line);
+}
+
+.auth-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--zr-paper-line);
+  border-radius: var(--zr-radius);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--zr-paper-ink);
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.auth-google:hover {
+  background: #f3f1ee;
+}
+
+.auth-foot {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 0.87rem;
+  color: var(--zr-paper-dim);
+}
+
+.auth-note {
+  margin: 16px 0 0;
+  padding: 13px 15px;
+  border-radius: var(--zr-radius-sm);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.auth-note--error {
+  background: #fdecea;
+  color: #8f2c20;
+}
+
+.auth-note--ok {
+  background: #f1f7ee;
+  color: #33612a;
+}
+
+/* --------------------------------------------------------- Breakpoints -- */
+
+@media (max-width: 620px) {
+  .rail {
+    display: none;
+  }
+
+  .welcome__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .welcome__divider {
+    display: none;
+  }
+
+  .pill-action {
+    justify-content: center;
+  }
+
+  .status-pill {
+    display: none;
+  }
+
+  .message-bubble {
+    max-width: 88%;
+  }
+}
+
+/* The drawer only duplicates the rail's sections where the rail is hidden. */
+@media (min-width: 621px) {
+  .menu-nav-mobile {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------- Composer additions -- */
+
+/* Attachment tray above the composer. */
+.tray {
+  display: flex;
+  gap: 8px;
+  padding: 0 4px 9px;
+  overflow-x: auto;
+}
+
+.tray__item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 12px;
+  border: 1px solid var(--zr-line-gold);
+  overflow: hidden;
+  background: var(--zr-raised);
+}
+
+.tray__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tray__item--busy {
+  display: grid;
+  place-items: center;
+  color: var(--zr-gold);
+}
+
+.tray__item button {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+
+.tray__item button ion-icon {
+  font-size: 13px;
+}
+
+/* Live recording strip. */
+.rec-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 4px 9px;
+  padding: 9px 14px;
+  border-radius: var(--zr-radius-pill);
+  border: 1px solid var(--zr-line-gold);
+  background: var(--zr-gold-wash);
+  font-size: 0.82rem;
+  color: var(--zr-text);
+}
+
+.rec-bar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2584a;
+  animation: zr-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes zr-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.rec-bar em {
+  flex: 1;
+  min-width: 0;
+  font-style: normal;
+  color: var(--zr-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rec-bar button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--zr-gold-bright);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rec-error {
+  margin: 0 8px 9px;
+  font-size: 0.8rem;
+  color: #e79b8f;
+}
+
+.composer--recording {
+  border-color: rgba(226, 88, 74, 0.5);
+}
+
+.composer__icon--live {
+  color: #e2584a !important;
+  background: rgba(226, 88, 74, 0.12) !important;
+}
+
+.composer__icon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* autoGrow textarea, capped so it can't eat the whole screen. */
+.composer__input {
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.composer__send--stop {
+  background: var(--zr-raised);
+  border: 1px solid var(--zr-line-gold);
+  color: var(--zr-gold-bright);
+}
+/* --------------------------------------------------- Message additions -- */
+
+/* Reuses the same hover pattern as .project-add-icon / .signout-icon. */
+.chat-delete-icon {
+  cursor: pointer;
+  font-size: 17px;
+  color: var(--zr-text-faint);
+  opacity: 0;
+  transition:
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.app-menu ion-item:hover .chat-delete-icon,
+ion-item:hover .chat-delete-icon {
+  opacity: 1;
+}
+
+.chat-delete-icon:hover {
+  color: #e2584a;
+}
+
+/* Copy / Share row under a completed message. */
+.message-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.message--user .message-actions {
+  border-top-color: rgba(0, 0, 0, 0.12);
+}
+
+.message-actions__btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: var(--zr-radius-sm);
+  background: transparent;
+  color: inherit;
+  opacity: 0.68;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    opacity 140ms ease,
+    background 140ms ease;
+}
+
+.message-actions__btn ion-icon {
+  font-size: 14px;
+}
+
+.message-actions__btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.message--user .message-actions__btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Follow-up suggestion chips under the latest assistant reply. */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 2px 0 2px;
+  max-width: min(68ch, 92%);
+}
+
+.suggestions__chip {
+  padding: 9px 14px;
+  border-radius: var(--zr-radius-pill);
+  border: 1px solid var(--zr-line-gold);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--zr-gold-bright);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.suggestions__chip:hover {
+  border-color: rgba(214, 156, 46, 0.6);
+  background: var(--zr-gold-wash);
+}
+
+/* -------------------------------------------------------- Markdown body -- */
+/* Rendered AI/user text via react-markdown. Spacing is intentionally
+   tighter than a typical article — this sits inside a chat bubble, not a
+   document. */
+
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body p {
+  margin: 0 0 0.7em;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  margin: 0.9em 0 0.4em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.markdown-body h1 {
+  font-size: 1.28em;
+}
+.markdown-body h2 {
+  font-size: 1.16em;
+}
+.markdown-body h3 {
+  font-size: 1.06em;
+}
+.markdown-body h4 {
+  font-size: 1em;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 0.7em;
+  padding-left: 1.35em;
+}
+
+.markdown-body li {
+  margin: 0.22em 0;
+}
+
+.markdown-body li > p {
+  margin: 0;
+}
+
+.markdown-body a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 2px;
+  opacity: 0.92;
+}
+
+.markdown-body strong {
+  font-weight: 700;
+}
+
+.markdown-body blockquote {
+  margin: 0 0 0.7em;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--zr-line-gold);
+  color: inherit;
+  opacity: 0.85;
+}
+
+.markdown-body hr {
+  margin: 0.9em 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.message--user .markdown-body hr {
+  border-top-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Inline code. */
+.markdown-body code {
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.87em;
+}
+
+.message--user .markdown-body code {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Code blocks: the inline-code background rule above still applies to the
+   <code> inside <pre>, so it's unset here and the block itself carries the
+   background instead. */
+/* The wrapper CodeBlock renders around every fenced code block — owns
+   the spacing between blocks now, since <pre> itself sits inside it. */
+.code-block {
+  position: relative;
+  margin: 0 0 0.7em;
+}
+
+.code-block__copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--zr-radius-sm);
+  background: rgba(20, 20, 24, 0.85);
+  color: var(--zr-text-dim);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 140ms ease,
+    background 140ms ease,
+    color 140ms ease;
+}
+
+/* Visible on touch devices too, not just on hover — a button that only
+   appears on hover is effectively hidden on mobile, which is most of
+   this app's traffic. */
+.code-block:hover .code-block__copy,
+.code-block:focus-within .code-block__copy {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .code-block__copy {
+    opacity: 1;
+  }
+}
+
+.code-block__copy:hover {
+  background: rgba(20, 20, 24, 0.95);
+  color: var(--zr-gold-bright);
+}
+
+.code-block__copy ion-icon {
+  font-size: 13px;
+}
+
+.markdown-body pre {
+  margin: 0;
+  padding: 12px 14px;
+  padding-top: 38px;
+  border-radius: var(--zr-radius-sm);
+  background: rgba(0, 0, 0, 0.32);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.message--user .markdown-body pre {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.markdown-body pre code {
+  padding: 0;
+  background: transparent;
+  font-size: 0.84em;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+/* GFM tables. */
+.markdown-body table {
+  width: 100%;
+  margin: 0 0 0.7em;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: left;
+}
+
+.message--user .markdown-body th,
+.message--user .markdown-body td {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.markdown-body th {
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+}
+/* ------------------------------------------------------ Device linking -- */
+
+.auth-devicelink {
+  margin-top: 18px;
+}
+
+.auth-devicelink__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.auth-devicelink__toggle ion-icon {
+  font-size: 16px;
+}
+
+.devicelink-card {
+  display: block;
+}
+
+.devicelink-body {
+  padding: 4px 17px 15px;
+}
+
+.devicelink-body > button {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--zr-line-gold);
+  border-radius: var(--zr-radius-sm);
+  background: transparent;
+  color: var(--zr-gold-bright);
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.devicelink-body > button:hover {
+  background: var(--zr-gold-wash);
+}
+
+.devicelink-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--zr-radius-sm);
+  background: var(--zr-raised);
+  border: 1px solid var(--zr-line-gold);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--zr-gold-bright);
+}
+
+.devicelink-code button {
+  border: 0;
+  background: transparent;
+  color: var(--zr-text-dim);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.devicelink-code button ion-icon {
+  font-size: 18px;
+}
+
+.devicelink-hint {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--zr-text-dim);
+  text-align: center;
+}
+
+.devicelink-error {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #e79b8f;
+  text-align: center;
+}
+
+.devicelink-row__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.devicelink-row__label ion-icon {
+  font-size: 17px;
+  color: var(--zr-text-faint);
+}
+
+/* ------------------------------------------------------------ APK popups -- */
+
+.apk-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.apk-popup {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 30px 24px 24px;
+  border-radius: var(--zr-radius-lg);
+  background: var(--zr-panel);
+  border: 1px solid var(--zr-line-gold);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.apk-popup__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--zr-text-faint);
+  cursor: pointer;
+}
+
+.apk-popup__close:hover {
+  color: var(--zr-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.apk-popup__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--zr-gold-wash);
+  color: var(--zr-gold-bright);
+}
+
+.apk-popup__icon ion-icon {
+  font-size: 26px;
+}
+
+.apk-popup h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: var(--zr-text);
+}
+
+.apk-popup p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--zr-text-dim);
+}
+
+.apk-popup__progress {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--zr-gold-bright);
+}
+
+.apk-popup__error {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: #e79b8f;
+}
+
+.apk-popup__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.apk-popup__btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--zr-radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apk-popup__btn--ghost {
+  background: transparent;
+  border-color: var(--zr-line);
+  color: var(--zr-text-dim);
+}
+
+.apk-popup__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.apk-popup__btn--gold {
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+}
+
+.apk-popup__btn--gold:hover {
+  filter: brightness(1.06);
+}
+
+.apk-popup__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* -------------------------------------------------------- Version indicator -- */
+
+.version-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: default;
+}
+
+.version-indicator__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.version-indicator--current {
+  color: var(--zr-text-dim);
+}
+
+.version-indicator--current .version-indicator__dot {
+  background: var(--zr-text-faint);
+}
+
+.version-indicator--update {
+  cursor: pointer;
+  color: #3ddc7f;
+}
+
+.version-indicator--update .version-indicator__dot {
+  background: #3ddc7f;
+  box-shadow: 0 0 8px rgba(61, 220, 127, 0.7);
+}
+
+.version-indicator--update:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------- Admin APK -- */
+
+.admin-apk__loading {
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+
+.admin-apk__upload {
+  padding: 30px 20px;
+  text-align: center;
+  /* A visible drop zone — this used to be an unstyled box, which (with
+     the button below also unstyled) gave an admin no signal that
+     anything here was interactive. */
+  border: 1.5px dashed var(--zr-line-gold);
+  border-radius: var(--zr-radius);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.admin-apk__upload--active {
+  border-color: rgba(214, 156, 46, 0.8);
+  background: var(--zr-gold-wash);
+}
+
+/* The actual fix for "Upload APK looks like plain text": a real primary
+   button, same treatment as the other gold actions in the app. */
+.admin-apk__upload-btn {
+  min-width: 160px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: var(--zr-radius);
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.admin-apk__upload-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.admin-apk__upload-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.admin-apk__upload ion-icon {
+  font-size: 30px;
+  color: var(--zr-gold);
+}
+
+.admin-apk__upload p {
+  margin: 12px 0 16px;
+  font-size: 0.88rem;
+  color: var(--zr-text-dim);
+}
+
+.admin-apk__upload button,
+.admin-apk .settings-row button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.admin-apk__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #3ddc7f;
+  font-weight: 600;
+}
+
+.admin-apk__error {
+  margin: 10px 14px 14px;
+  font-size: 0.83rem;
+  color: #e79b8f;
+}
+
+/* ---------------------------------------------------------------- Code Fixer -- */
+
+.codefix {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 22px 18px 60px;
+}
+
+.codefix__intro {
+  text-align: center;
+  padding: 20px 10px 30px;
+}
+
+.codefix__intro ion-icon {
+  font-size: 32px;
+  color: var(--zr-gold);
+}
+
+.codefix__intro h2 {
+  margin: 12px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--zr-text);
+}
+
+.codefix__intro p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--zr-text-dim);
+}
+
+.codefix__drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 20px;
+  border: 1.5px dashed var(--zr-line-gold);
+  border-radius: var(--zr-radius-lg);
+  background: rgba(255, 255, 255, 0.015);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.codefix__drop:hover,
+.codefix__drop--active {
+  border-color: rgba(214, 156, 46, 0.7);
+  background: var(--zr-gold-wash);
+}
+
+.codefix__drop ion-icon {
+  font-size: 30px;
+  color: var(--zr-gold-bright);
+  margin-bottom: 4px;
+}
+
+.codefix__drop p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--zr-text);
+}
+
+.codefix__drop small {
+  font-size: 0.78rem;
+  color: var(--zr-text-faint);
+}
+
+.codefix__filename {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.codefix__error {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border-radius: var(--zr-radius-sm);
+  border: 1px solid rgba(200, 80, 60, 0.4);
+  background: rgba(200, 80, 60, 0.1);
+  color: #f0b8ae;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.codefix__start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--zr-radius);
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.codefix__start:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.codefix__start:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.codefix__ghost {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--zr-line);
+  border-radius: var(--zr-radius);
+  background: transparent;
+  color: var(--zr-text-dim);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.codefix__ghost:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.codefix__progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.codefix__progress h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--zr-text);
+}
+
+.codefix__progress p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--zr-text-dim);
+}
+
+.codefix__report {
+  padding-top: 6px;
+}
+
+.codefix__final {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--zr-radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.codefix__final ion-icon {
+  font-size: 21px;
+}
+
+.codefix__final--success {
+  background: rgba(61, 220, 127, 0.1);
+  border: 1px solid rgba(61, 220, 127, 0.35);
+  color: #3ddc7f;
+}
+
+.codefix__final--partial {
+  background: var(--zr-gold-wash);
+  border: 1px solid var(--zr-line-gold);
+  color: var(--zr-gold-bright);
+}
+
+.codefix__final--failed {
+  background: rgba(200, 80, 60, 0.1);
+  border: 1px solid rgba(200, 80, 60, 0.35);
+  color: #f0b8ae;
+}
+
+.codefix section {
+  margin-bottom: 20px;
+}
+
+.codefix section h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--zr-text-faint);
+  text-transform: uppercase;
+}
+
+.codefix section ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.88rem;
+  color: var(--zr-text);
+  line-height: 1.6;
+}
+
+.codefix__muted {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--zr-text-faint);
+}
+
+.codefix__files {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.codefix__files li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: var(--zr-radius-sm);
+  background: var(--zr-raised);
+  border: 1px solid var(--zr-line);
+  margin-bottom: 6px;
+}
+
+.codefix__files code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--zr-gold-bright);
+}
+
+.codefix__files span {
+  font-size: 0.82rem;
+  color: var(--zr-text-dim);
+}
+
+.codefix__validation {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.codefix__validation li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  text-transform: capitalize;
+}
+
+.codefix__validation li.pass {
+  color: #3ddc7f;
+}
+
+.codefix__validation li.fail {
+  color: #e79b8f;
+}
+
+.codefix__actions {
+  margin-top: 8px;
+}
+/* ------------------------------------------------------------- Upgrade pill -- */
+
+.upgrade-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 10px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: var(--zr-radius-pill);
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.upgrade-pill:hover {
+  filter: brightness(1.06);
+}
+
+.upgrade-pill ion-icon {
+  font-size: 15px;
+}
+
+@media (max-width: 620px) {
+  .upgrade-pill span {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------- Upgrade page -- */
+
+.upgrade {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 18px 60px;
+}
+
+.upgrade__loading {
+  display: grid;
+  place-items: center;
+  padding: 80px 0;
+}
+
+.upgrade__done {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.upgrade__done ion-icon {
+  font-size: 34px;
+  color: var(--zr-gold);
+}
+
+.upgrade__done h2 {
+  margin: 14px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--zr-text);
+}
+
+.upgrade__done p {
+  margin: 0;
+  color: var(--zr-text-dim);
+  font-size: 0.9rem;
+}
+
+.upgrade__toggle {
+  display: flex;
+  padding: 4px;
+  margin-bottom: 20px;
+  border-radius: var(--zr-radius-pill);
+  border: 1px solid var(--zr-line-gold);
+  background: var(--zr-panel);
+}
+
+.upgrade__toggle button {
+  flex: 1;
+  padding: 11px;
+  border: 0;
+  border-radius: var(--zr-radius-pill);
+  background: transparent;
+  color: var(--zr-text-dim);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.upgrade__toggle button.active {
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+}
+
+.upgrade__table {
+  border: 1px solid var(--zr-line);
+  border-radius: var(--zr-radius);
+  overflow: hidden;
+  background: var(--zr-panel);
+}
+
+.upgrade__row {
+  display: grid;
+  grid-template-columns: 1fr 90px 90px;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--zr-line);
+  font-size: 0.88rem;
+  color: var(--zr-text);
+}
+
+.upgrade__row:last-child {
+  border-bottom: 0;
+}
+
+.upgrade__row > span:not(:first-child) {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.upgrade__row--head {
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.upgrade__row--head span.current {
+  color: var(--zr-gold-bright);
+}
+
+.upgrade__row--head small {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--zr-text-faint);
+}
+
+.upgrade__row--price {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.upgrade__cell-text {
+  font-size: 0.82rem;
+  color: var(--zr-text-dim);
+}
+
+.upgrade__row ion-icon.yes {
+  font-size: 18px;
+  color: #3ddc7f;
+}
+
+.upgrade__row ion-icon.no {
+  font-size: 16px;
+  color: var(--zr-text-faint);
+}
+
+.upgrade__pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: 0;
+  border-radius: var(--zr-radius);
+  background: var(--zr-gold-gradient);
+  color: var(--zr-gold-ink);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upgrade__pay:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.upgrade__pay:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.upgrade__success {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-radius: var(--zr-radius-sm);
+  background: rgba(61, 220, 127, 0.1);
+  border: 1px solid rgba(61, 220, 127, 0.35);
+  color: #3ddc7f;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.upgrade__error {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-radius: var(--zr-radius-sm);
+  background: rgba(200, 80, 60, 0.1);
+  border: 1px solid rgba(200, 80, 60, 0.35);
+  color: #f0b8ae;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.upgrade__note {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--zr-text-faint);
+}
+/* -------------------------------------------------------- Admin dashboard -- */
+
+.admin-dash {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 18px 60px;
+}
+
+.admin-dash__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.admin-dash__header > ion-icon {
+  font-size: 30px;
+  color: var(--zr-gold);
+}
+
+.admin-dash__header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--zr-text);
+}
+
+.admin-dash__header p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--zr-text-dim);
+}
+
+.admin-dash__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-dash__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--zr-line);
+  border-radius: var(--zr-radius);
+  background: var(--zr-panel);
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-dash__card:hover {
+  border-color: var(--zr-line-gold);
+  background: var(--zr-gold-wash);
+}
+
+.admin-dash__card-icon {
+  font-size: 22px;
+  color: var(--zr-gold-bright);
+  flex-shrink: 0;
+}
+
+.admin-dash__card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-dash__card-body b {
+  font-size: 0.94rem;
+  color: var(--zr-text);
+}
+
+.admin-dash__card-body span {
+  font-size: 0.82rem;
+  color: var(--zr-text-dim);
+}
+
+.admin-dash__card-chevron {
+  font-size: 16px;
+  color: var(--zr-text-faint);
+}

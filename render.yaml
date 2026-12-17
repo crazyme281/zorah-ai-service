@@ -1,0 +1,100 @@
+services:
+  - type: web
+    name: lite-ai-router-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Provider keys - set these values in the Render dashboard
+      # (Environment tab) rather than committing them here.
+      - key: CLAUDE_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ZAI_API_KEY
+        sync: false
+      - key: COHERE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      # Server-side only — subscriptions/quota (Supabase service role)
+      # and payment verification (Flutterwave secret key).
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FLUTTERWAVE_SECRET_KEY
+        sync: false
+      # Comma-separated frontend origin(s) allowed to call this API.
+      - key: ALLOWED_ORIGINS
+        value: "*"
+
+      # ── Hosted-scale controls (all optional; 0 = off / unlimited) ──────────
+      # Where kill switch, budget counters, audit log and decision records are
+      # kept. Mount a persistent disk (a paid plan) and point this at it, or
+      # this state is lost on every deploy. Left unset, it is kept in
+      # backend/data (fine for a single free instance, wiped on redeploy).
+      # - key: OPS_DATA_DIR
+      #   value: /var/data
+      # Abuse and overload: sliding-window limits per minute.
+      - key: RATE_LIMIT_IP_PER_MIN
+        value: "60"
+      - key: RATE_LIMIT_SESSION_PER_MIN
+        value: "20"
+      # Runaway spending: hard daily caps. Dollar caps need the per-million-
+      # token prices of the models you use (PRICE_<PROVIDER>_IN_PER_M and
+      # PRICE_<PROVIDER>_OUT_PER_M); call caps work without them.
+      - key: BUDGET_DAILY_CALLS_PER_PROVIDER
+        value: "0"
+      - key: BUDGET_DAILY_USD
+        value: "0"
+      # Resilience: skip a provider after N failures in a row, for N seconds.
+      - key: BREAKER_FAILURES
+        value: "5"
+      - key: BREAKER_COOLDOWN_S
+        value: "30"
+      # Autonomy ceiling: 3 = high-impact actions need a human-approved ticket,
+      # 2 = no external effects at all.
+      - key: AUTONOMY_MAX_LEVEL
+        value: "3"
+      # Learned model: sleep/consolidation every N seconds (0 = admin-triggered
+      # only; a free instance is spun down when idle, so use it on an always-on
+      # plan). LEARN_AI_DATA_POLICY: allow | quarantine | exclude - what to do
+      # with answers written by other AI models.
+      - key: SLEEP_INTERVAL_S
+        value: "0"
+      - key: LEARN_AI_DATA_POLICY
+        value: allow
+      # Emergency switches. Set to 1 to force autonomous learning / actions off
+      # without a deploy (the admin API cannot turn a forced switch back on).
+      - key: KILL_SWITCH_LEARNING
+        value: "0"
+      - key: KILL_SWITCH_ACTIONS
+        value: "0"
+      # Learned model: a vetted answer is kept after the first time it is
+      # asked, saved in Supabase (table learned_chat_entries) so it survives
+      # redeploys. Retrains are at most this many seconds apart.
+      - key: LEARN_MIN_ASKS
+        value: "1"
+      - key: LEARN_RETRAIN_INTERVAL_S
+        value: "60"
+
+      # ── Image studio (all optional) ────────────────────────────────────────
+      # The built-in "shapes" engine needs nothing. Longest image side, px:
+      - key: IMAGEGEN_MAX_EDGE
+        value: "768"
+      # Images per user per day (0 = unlimited). In memory: resets on redeploy.
+      - key: IMAGEGEN_DAILY_PER_USER
+        value: "60"
+      # Optional hosted engine for free-form prompts: set to an image-capable
+      # Gemini model id (reuses GEMINI_API_KEY). Left unset = engine off.
+      # - key: IMAGEGEN_GEMINI_MODEL
+      #   sync: false
+      # Optional trained diffusion checkpoint (needs torch; not for a free host).
+      # - key: IMAGEGEN_DIFFUSION_CKPT
+      #   value: checkpoints/shapes32-s20000.pt
